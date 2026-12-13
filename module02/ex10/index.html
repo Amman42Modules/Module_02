@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Day</title>
+<style>
+  :root {
+    --bg: #e7edef;
+    --ink: #1d2b33;
+    --box: #c8965a;
+    --tape: #f0d58a;
+    --paper: #ffffff;
+    --red: #a92a20;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    line-height: 1.4;
+  }
+  main { max-width: 600px; margin: 0 auto; }
+  h1 { margin: 0 0 16px; font-size: clamp(2rem, 9vw, 3rem); }
+  h2 { margin: 0 0 12px; font-size: 1.3rem; }
+
+  /* Countdown drawn as a taped moving box */
+  .box {
+    background: var(--box);
+    border: 3px solid var(--ink);
+    padding: 0 12px 16px;
+    text-align: center;
+  }
+  .tape {
+    width: 90px;
+    height: 28px;
+    margin: 0 auto 12px;
+    background: var(--tape);
+  }
+  .box p { margin: 0 0 12px; font-weight: bold; }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .countdown div { background: var(--paper); padding: 8px 2px; }
+  .countdown strong {
+    display: block;
+    font-size: clamp(1.5rem, 8vw, 2.8rem);
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown span { font-size: 0.8rem; }
+
+  section { margin-top: 28px; }
+
+  .bar {
+    height: 24px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    overflow: hidden;
+  }
+  .fill {
+    width: 0;
+    height: 100%;
+    background: var(--box);
+    transition: width 0.3s;
+  }
+  #progressText { margin: 8px 0 0; }
+
+  form { display: flex; gap: 8px; }
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 2px solid var(--ink);
+    font: inherit;
+  }
+  button {
+    padding: 10px 14px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    cursor: pointer;
+  }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px 8px 8px 12px;
+    background: var(--paper);
+  }
+  li label {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  li input { flex-shrink: 0; width: 20px; height: 20px; }
+  li span { min-width: 0; overflow-wrap: anywhere; }
+  li.done span { text-decoration: line-through; opacity: 0.6; }
+  .delete {
+    background: transparent;
+    color: var(--red);
+    border-color: var(--red);
+    padding: 6px 10px;
+  }
+  .warning { color: var(--red); font-weight: bold; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Moving Day</h1>
+
+  <div class="box">
+    <div class="tape"></div>
+    <p id="countdownTitle">Time left until Sunday 17 January 2027, 8:00 AM</p>
+    <div class="countdown">
+      <div><strong id="days">0</strong><span>days</span></div>
+      <div><strong id="hours">0</strong><span>hours</span></div>
+      <div><strong id="minutes">0</strong><span>minutes</span></div>
+      <div><strong id="seconds">0</strong><span>seconds</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Packing progress</h2>
+    <div class="bar" id="bar" role="progressbar" aria-label="Tasks completed"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="fill" id="fill"></div>
+    </div>
+    <p id="progressText"></p>
+  </section>
+
+  <section>
+    <h2>Tasks</h2>
+    <form id="form">
+      <input type="text" id="input" maxlength="200" autocomplete="off"
+             aria-label="New task" placeholder="Example: buy boxes">
+      <button type="submit">Add task</button>
+    </form>
+    <p class="warning" id="warning" hidden>
+      Your browser could not use storage, so changes may be lost when you close the page.
+    </p>
+    <ul id="list"></ul>
+    <p id="empty">No tasks yet. Type one above and press Add task.</p>
+  </section>
+</main>
+
+<script>
+  // Months start at 0 in JavaScript, so 0 means January
+  const movingDate = new Date(2027, 0, 17, 8, 0, 0);
+  const STORAGE_KEY = "movingDayTasks";
+
+  const byId = (id) => document.getElementById(id);
+  let tasks = [];
+
+  function updateCountdown() {
+    const left = Math.max(0, movingDate - new Date());
+    const totalSeconds = Math.floor(left / 1000);
+
+    byId("days").textContent = Math.floor(totalSeconds / 86400);
+    byId("hours").textContent = Math.floor((totalSeconds % 86400) / 3600);
+    byId("minutes").textContent = Math.floor((totalSeconds % 3600) / 60);
+    byId("seconds").textContent = totalSeconds % 60;
+
+    if (left === 0) {
+      byId("countdownTitle").textContent = "Moving day is here!";
+    }
+  }
+
+  function loadTasks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(saved)) tasks = saved;
+    } catch (error) {
+      byId("warning").hidden = false;
+    }
+  }
+
+  function saveTasks() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch (error) {
+      byId("warning").hidden = false;
+    }
+  }
+
+  function updateProgress() {
+    const done = tasks.filter((task) => task.done).length;
+    const percent = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+
+    byId("fill").style.width = percent + "%";
+    byId("bar").setAttribute("aria-valuenow", percent);
+    byId("progressText").textContent =
+      percent + "% done (" + done + " of " + tasks.length + " tasks)";
+  }
+
+  function render() {
+    const list = byId("list");
+    list.textContent = "";
+
+    tasks.forEach((task, index) => {
+      const item = document.createElement("li");
+      if (task.done) item.className = "done";
+
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.done;
+      checkbox.addEventListener("change", () => {
+        task.done = checkbox.checked;
+        saveTasks();
+        render();
+        list.querySelectorAll("input")[index].focus();
+      });
+
+      const text = document.createElement("span");
+      text.textContent = task.text;
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete";
+      remove.textContent = "Delete";
+      remove.setAttribute("aria-label", "Delete task: " + task.text);
+      remove.addEventListener("click", () => {
+        tasks.splice(index, 1);
+        saveTasks();
+        render();
+        byId("input").focus();
+      });
+
+      label.append(checkbox, text);
+      item.append(label, remove);
+      list.append(item);
+    });
+
+    byId("empty").hidden = tasks.length > 0;
+    updateProgress();
+  }
+
+  byId("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = byId("input").value.trim();
+    if (!text) return;
+
+    tasks.push({ text: text, done: false });
+    byId("input").value = "";
+    saveTasks();
+    render();
+  });
+
+  loadTasks();
+  render();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

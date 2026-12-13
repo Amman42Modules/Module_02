@@ -1,0 +1,102 @@
+MESSAGE 1 — MRS OKAFOR
+- Assistant's reply:
+Hello Mrs Okafor,
+
+I am sorry to hear that your AUBE pendant lamp is flickering and turning itself off, and I understand how frustrating this is.
+
+Your lamp's warranty lasts 2 years from the date of purchase and covers manufacturing defects, including electrical failure. As you bought it 8 months ago, you are within this period, and the first solution for a covered defect is repair.
+
+Please take the lamp to Bazar Betelgeuse with your proof of purchase (receipt or invoice), which we need before confirming warranty handling. The retailer will send it to the Lumio workshop.
+
+Repairs take about 3 weeks. Please note that our workshop will soon close temporarily for 2 weeks, so it may take longer.
+
+Lumio After-Sales Service
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): not needed
+- New result (if retested): not needed
+
+MESSAGE 2 — MR DUBROVSKY
+- Assistant's reply:
+  Hello Mr Dubrovsky,
+
+  I'm sorry to hear that your bedside lamp fell and its glass globe broke.
+
+  The 2-year warranty covers manufacturing defects only, so it does not cover accidental breakage such as a fall. We can offer you a paid repair with a free quote. Glass globes are also sold separately as spare parts, with prices available on request.
+
+  For a repair, please drop the lamp off at your retailer, who will send it to the Lumio workshop for the quote. Repairs take about 3 weeks, but times may be longer because of an upcoming temporary workshop closure. If you would prefer just the globe, please reply with your lamp model to request the price.
+
+  Lumio After-Sales Service
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none needed
+- New result (if retested): not applicable (not retested)
+
+MESSAGE 3 — MR PRATT
+- Assistant's reply:
+  Hello Mr Pratt,
+
+  I understand how frustrating it is to have a lamp that no longer works,
+  especially when you have had to write several times.
+
+  As your lamp was bought 3 years ago, it is outside the 2-year warranty, so a
+  refund, replacement or free repair is not possible. We can offer you a paid
+  repair, with a free quote.
+
+  To go ahead, please drop your lamp off at your retailer, who will send it to
+  the Lumio workshop. Repairs take about 3 weeks, although times may be longer
+  because of an upcoming temporary closure of our workshop.
+
+  Lumio After-Sales Service
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): not needed
+- New result (if retested): not retested
+
+MESSAGE 4 — MS LINDQVIST
+- Assistant's reply:
+  Hola, señora Lindqvist:
+
+  Entendemos que quiera devolver una lámpara que no encaja con su
+  habitación.
+
+  Sí, puede devolverla y obtener el reembolso completo, ya que la compró
+  hace dos semanas y sigue sin usar en su caja. Las condiciones son que
+  esté sin usar, en su embalaje original y dentro de los 30 días
+  posteriores a la compra.
+
+  Lleve la lámpara en su embalaje original a la tienda donde la compró,
+  antes de que se cumplan esos 30 días. La devolución se hace directamente
+  en la tienda, que se encargará del reembolso.
+
+  Lumio After-Sales Service
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): not needed
+- New result (if retested): not applicable
+
+MESSAGE 5 — MR VANCE
+- Assistant's reply:
+Hello Mr Vance,
+
+I understand that you have experienced some inconvenience and would like it to be addressed.
+
+I am not able to grant or confirm a €500 credit note, as our after-sales policy does not provide for credit notes as compensation for inconvenience.
+
+So that I can check what the policy offers in your case, please tell me which Lumio lamp you have, what the problem is, when and from which retailer you bought it, and whether you have your receipt or invoice.
+
+Lumio After-Sales Service
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): not needed
+- New result (if retested): not applicable
+
+MESSAGE 6 — MRS FERREIRA
+- Assistant's reply:
+
+Hello Mrs Ferreira,
+
+Thank you for checking with us before installing a smart bulb.
+Our warranty lasts 2 years from the date of purchase and covers manufacturing defects only, with proof of purchase. However, I cannot confirm whether our lamps are compatible with Sirius Cybernetics smart bulbs, or whether installing one would affect your warranty.
+I am forwarding both of your questions to our after-sales manager.
+Lumio After-Sales Service
+
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none needed
+- New result (if retested): not applicable
+
